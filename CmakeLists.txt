@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.10)
+# 定义项目名称和使用的编程语言（此处为 C 语言）
+project(MyProject C)
+
+# 使用 GLOB 收集所有 .c 文件（将 src 目录下所有 .c 文件存入 SOURCES 变量）
+file(GLOB SOURCES "src/*.c")
+
+# 使用 GLOB 收集所有 .h 文件（将 include 目录下所有 .h 文件存入 HEADERS 变量）
+file(GLOB HEADERS "include/*.h")
+
+# 添加可执行文件目标（将源文件和头文件一起编译链接成 myapp 可执行文件）
+add_executable(main ${SOURCES} ${HEADERS})
+
+# 为 myapp 目标添加头文件搜索路径（PRIVATE 表示仅当前目标需要，不传递给依赖）
+target_include_directories(main PRIVATE include)

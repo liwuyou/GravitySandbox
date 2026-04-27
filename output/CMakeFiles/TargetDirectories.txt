@@ -1,0 +1,3 @@
+C:/Users/WJ/Desktop/myc/GravitySandbox/output/CMakeFiles/main.dir
+C:/Users/WJ/Desktop/myc/GravitySandbox/output/CMakeFiles/edit_cache.dir
+C:/Users/WJ/Desktop/myc/GravitySandbox/output/CMakeFiles/rebuild_cache.dir
