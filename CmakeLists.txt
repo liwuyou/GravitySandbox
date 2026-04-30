@@ -2,14 +2,22 @@ cmake_minimum_required(VERSION 3.10)
 # 定义项目名称和使用的编程语言（此处为 C 语言）
 project(MyProject C)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+
 # 使用 GLOB 收集所有 .c 文件（将 src 目录下所有 .c 文件存入 SOURCES 变量）
 file(GLOB SOURCES "src/*.c")
 
 # 使用 GLOB 收集所有 .h 文件（将 include 目录下所有 .h 文件存入 HEADERS 变量）
 file(GLOB HEADERS "include/*.h")
 
-# 添加可执行文件目标（将源文件和头文件一起编译链接成 myapp 可执行文件）
-add_executable(main ${SOURCES} ${HEADERS})
+# 添加可执行文件目标（将源文件一起编译链接成 main 可执行文件）
+add_executable(main ${SOURCES})
 
-# 为 myapp 目标添加头文件搜索路径（PRIVATE 表示仅当前目标需要，不传递给依赖）
 target_include_directories(main PRIVATE include)
+
+# 直接使用 lib 目录中的 SDL2 静态/导入库路径，避免链接器找不到 -lSDL2main 和 -lSDL2
+set(SDL2_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+set(SDL2MAIN_LIB ${SDL2_LIB_DIR}/libSDL2main.a)
+set(SDL2_LIB ${SDL2_LIB_DIR}/libSDL2.dll.a)
+
+target_link_libraries(main PRIVATE mingw32 ${SDL2MAIN_LIB} ${SDL2_LIB})

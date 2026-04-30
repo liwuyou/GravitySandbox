@@ -22,7 +22,7 @@ void initialize_world(World* world) {
     world->drag_coefficient = 0.1;  // 空气阻力系数
     world->gravity = 9.81;  // 重力加速度
 
-    world->num_ball = 10;  // 球的数量
+    world->num_ball = 1;  // 球的数量
     world->ball_max_radius = 4.99;  // 球的最大半径
     world->ball_min_radius = 1.0;  // 球的最小半径
 
