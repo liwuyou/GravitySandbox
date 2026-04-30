@@ -18,4 +18,6 @@ CMakeFiles/main.dir/src/main.c.obj: \
  C:/msys64/ucrt64/include/malloc.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
  C:/msys64/ucrt64/include/errno.h \
- C:/Users/WJ/Desktop/myc/GravitySandbox/include/my_function.h
+ C:/Users/WJ/Desktop/myc/GravitySandbox/include/my_function.h \
+ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdbool.h \
+ C:/msys64/ucrt64/include/math.h
