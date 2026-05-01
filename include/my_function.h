@@ -19,6 +19,7 @@ typedef struct {
 
     double ball_e; //球碰撞后的恢复系数
     double wall_e; //墙碰撞后的恢复系数
+    double wall_coefficient; // 墙的摩擦力系数
 
     double drag_coefficient;  //空气阻力系数
     double gravity;  //重力加速度
