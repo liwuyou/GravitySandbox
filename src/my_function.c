@@ -23,12 +23,12 @@ void initialize_world(World* world) {
     world->drag_coefficient = 0.1;  // 空气阻力系数
     world->gravity = 9.81;  // 重力加速度
 
-    world->num_ball = 50;  // 球的数量
-    world->ball_max_radius = 2.0;  // 球的最大半径
-    world->ball_min_radius = 1.0;  // 球的最小半径
+    world->num_ball = 20;  // 球的数量
+    world->ball_max_radius = 1.9;  // 球的最大半径
+    world->ball_min_radius = 0.5;  // 球的最小半径
 
 
-    world->m = 10.0; // 每个分区的大小为10x10，要求大于球的最大直径，即2*ball_max_radius=10.0
+    world->m = 5.0; // 每个分区的大小为10x10，要求大于球的最大直径，即2*ball_max_radius=10.0
     world->num_partition_x = (int)(world->x / world->m);
     world->num_partition_y = (int)(world->y / world->m);
 }
@@ -215,15 +215,15 @@ void status_update(World* world, Ball* balls) {
 
     // 步骤3: 支持力系统 - 只处理地面接触
     // 简化版：只在球接触地面且几乎静止时提供微弱支持力
-    for (int i = 0; i < world->num_ball; i++) {
-        // 地面支持力：只在球接触地面且几乎静止时才应用
-        double ground_penetration = balls[i].radius - balls[i].y;
-        if (ground_penetration > 0.001 && fabs(balls[i].vy) < 0.01) {  // 轻微接触且几乎静止
-            double support_force = 0.02 * balls[i].mass * world->gravity;  // 很弱的支持力
-            balls[i].vy += (support_force / balls[i].mass) * world->time_step;
-            // 不强制修正位置，让物理自然处理
-        }
-    }
+    // for (int i = 0; i < world->num_ball; i++) {
+    //     // 地面支持力：只在球接触地面且几乎静止时才应用
+    //     double ground_penetration = balls[i].radius - balls[i].y;
+    //     if (ground_penetration > 0.001 && fabs(balls[i].vy) < 0.01) {  // 轻微接触且几乎静止
+    //         double support_force = 0.02 * balls[i].mass * world->gravity;  // 很弱的支持力
+    //         balls[i].vy += (support_force / balls[i].mass) * world->time_step;
+    //         // 不强制修正位置，让物理自然处理
+    //     }
+    // }
 
     // 步骤4: 更新位置
     for (int i = 0; i < world->num_ball; i++) {
